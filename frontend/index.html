@@ -1,0 +1,534 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NeuroSynth Studio - Професійна AI Платформа для Музики</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Header Navigation -->
+    <header class="header">
+        <div class="header__content">
+            <div class="header__left">
+                <h1 class="logo">
+                    <span class="logo__icon">🎵</span>
+                    NeuroSynth Studio
+                </h1>
+                <nav class="nav">
+                    <a href="#" class="nav__link nav__link--active">Головна</a>
+                    <a href="#" class="nav__link">Студія</a>
+                    <a href="#" class="nav__link">Співпраця</a>
+                    <a href="#" class="nav__link">Бібліотека</a>
+                    <a href="#" class="nav__link">Експорт</a>
+                    <a href="#" class="nav__link">Налаштування</a>
+                </nav>
+            </div>
+            <div class="header__right">
+                <div class="collaboration-indicator">
+                    <span class="indicator-dot"></span>
+                    <span>3 користувачі онлайн</span>
+                </div>
+                <div class="project-selector">
+                    <select id="projectSelect" class="form-control">
+                        <option>Мій проект</option>
+                        <option>Новий проект</option>
+                    </select>
+                </div>
+                <div class="user-profile">
+                    <div class="avatar">UA</div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Application Layout -->
+    <div class="app-layout">
+        <!-- Left Sidebar - AI Prompt Builder -->
+        <aside class="sidebar sidebar--left">
+            <div class="sidebar__header">
+                <h3>AI Генератор Музики</h3>
+            </div>
+            
+            <div class="sidebar__content">
+                <!-- Genre Selector -->
+                <div class="form-group">
+                    <label class="form-label">Жанр</label>
+                    <div class="genre-grid">
+                        <button class="genre-btn" data-genre="hip-hop">
+                            <span class="genre-icon">🎤</span>
+                            Hip-Hop
+                        </button>
+                        <button class="genre-btn genre-btn--active" data-genre="electronic">
+                            <span class="genre-icon">🎹</span>
+                            Electronic
+                        </button>
+                        <button class="genre-btn" data-genre="rock">
+                            <span class="genre-icon">🎸</span>
+                            Rock
+                        </button>
+                        <button class="genre-btn" data-genre="jazz">
+                            <span class="genre-icon">🎺</span>
+                            Jazz
+                        </button>
+                        <button class="genre-btn" data-genre="classical">
+                            <span class="genre-icon">🎼</span>
+                            Classical
+                        </button>
+                        <button class="genre-btn" data-genre="neurofunk">
+                            <span class="genre-icon">⚡</span>
+                            Neurofunk
+                        </button>
+                        <button class="genre-btn" data-genre="trap">
+                            <span class="genre-icon">🔥</span>
+                            Trap
+                        </button>
+                        <button class="genre-btn" data-genre="house">
+                            <span class="genre-icon">🏠</span>
+                            House
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Mood Selector -->
+                <div class="form-group">
+                    <label class="form-label">Настрій</label>
+                    <div class="mood-grid">
+                        <button class="mood-btn mood-btn--energetic" data-mood="energetic">Енергійний</button>
+                        <button class="mood-btn mood-btn--chill mood-btn--active" data-mood="chill">Розслаблений</button>
+                        <button class="mood-btn mood-btn--dark" data-mood="dark">Темний</button>
+                        <button class="mood-btn mood-btn--uplifting" data-mood="uplifting">Підбадьорливий</button>
+                        <button class="mood-btn mood-btn--aggressive" data-mood="aggressive">Агресивний</button>
+                        <button class="mood-btn mood-btn--ambient" data-mood="ambient">Ембієнт</button>
+                        <button class="mood-btn mood-btn--funky" data-mood="funky">Фанк</button>
+                    </div>
+                </div>
+
+                <!-- Tempo Slider -->
+                <div class="form-group">
+                    <label class="form-label">Темп: <span id="tempoValue">128</span> BPM</label>
+                    <div class="slider-container">
+                        <input type="range" id="tempoSlider" min="60" max="200" value="128" class="slider">
+                        <div class="slider-marks">
+                            <span>60</span>
+                            <span>120</span>
+                            <span>180</span>
+                            <span>200</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Key Selector -->
+                <div class="form-group">
+                    <label class="form-label">Тональність</label>
+                    <select id="keySelect" class="form-control">
+                        <option value="C">C мажор</option>
+                        <option value="Cm" selected>C мінор</option>
+                        <option value="G">G мажор</option>
+                        <option value="Gm">G мінор</option>
+                        <option value="D">D мажор</option>
+                        <option value="Dm">D мінор</option>
+                        <option value="A">A мажор</option>
+                        <option value="Am">A мінор</option>
+                        <option value="E">E мажор</option>
+                        <option value="Em">E мінор</option>
+                    </select>
+                </div>
+
+                <!-- Duration Selector -->
+                <div class="form-group">
+                    <label class="form-label">Тривалість</label>
+                    <div class="duration-buttons">
+                        <button class="duration-btn" data-duration="30">30с</button>
+                        <button class="duration-btn duration-btn--active" data-duration="60">1хв</button>
+                        <button class="duration-btn" data-duration="120">2хв</button>
+                        <button class="duration-btn" data-duration="240">4хв</button>
+                    </div>
+                </div>
+
+                <!-- Advanced Prompt -->
+                <div class="form-group">
+                    <label class="form-label">Детальний опис композиції</label>
+                    <textarea id="promptText" class="form-control" rows="4" placeholder="Темний neurofunk трек з важким reese басом, складними барабанними партернами та атмосферними падами...">Електронний трек з енергійними синтезаторами та драйвовим басом</textarea>
+                </div>
+
+                <!-- Templates -->
+                <div class="form-group">
+                    <label class="form-label">Шаблони проектів</label>
+                    <select id="templateSelect" class="form-control">
+                        <option value="">Обрати шаблон...</option>
+                        <option value="electronic">Electronic Starter (128 BPM, C minor)</option>
+                        <option value="hiphop">Hip-Hop Starter (140 BPM, G minor)</option>
+                        <option value="neurofunk">Neurofunk Starter (174 BPM, A minor)</option>
+                    </select>
+                </div>
+
+                <!-- Generate Button -->
+                <button id="generateBtn" class="btn btn--primary btn--full-width generate-btn">
+                    <span class="generate-btn__text">🎵 Згенерувати новий трек</span>
+                    <div class="generate-btn__loading hidden">
+                        <div class="spinner"></div>
+                        Генерація...
+                    </div>
+                </button>
+            </div>
+        </aside>
+
+        <!-- Main Studio Area -->
+        <main class="studio">
+            <div class="studio__header">
+                <div class="playback-controls">
+                    <button id="playBtn" class="control-btn control-btn--play">
+                        <span class="control-icon">▶️</span>
+                    </button>
+                    <button id="pauseBtn" class="control-btn control-btn--pause hidden">
+                        <span class="control-icon">⏸️</span>
+                    </button>
+                    <button id="stopBtn" class="control-btn">
+                        <span class="control-icon">⏹️</span>
+                    </button>
+                    <button id="recordBtn" class="control-btn control-btn--record">
+                        <span class="control-icon">⏺️</span>
+                    </button>
+                </div>
+                
+                <div class="transport-info">
+                    <span class="time-display">00:00 / 02:30</span>
+                    <span class="bpm-display">128 BPM</span>
+                    <span class="key-display">C minor</span>
+                </div>
+
+                <div class="master-controls">
+                    <label>Master</label>
+                    <input type="range" class="volume-slider" min="0" max="100" value="75">
+                    <div class="level-meter">
+                        <div class="level-bar"></div>
+                        <div class="level-bar"></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Progress Bar -->
+            <div class="progress-container">
+                <div id="progressBar" class="progress-bar"></div>
+                <div class="timeline-markers">
+                    <span style="left: 0%">0:00</span>
+                    <span style="left: 25%">0:30</span>
+                    <span style="left: 50%">1:00</span>
+                    <span style="left: 75%">1:30</span>
+                    <span style="left: 100%">2:00</span>
+                </div>
+            </div>
+
+            <!-- Track Layers -->
+            <div class="tracks-container">
+                <div class="track" data-track="drums">
+                    <div class="track__header">
+                        <div class="track__info">
+                            <h4 class="track__name">Барабани</h4>
+                            <span class="track__type">Acoustic Kit</span>
+                        </div>
+                        <div class="track__controls">
+                            <button class="track-btn track-btn--mute" data-action="mute">M</button>
+                            <button class="track-btn track-btn--solo" data-action="solo">S</button>
+                            <button class="track-btn track-btn--effects" data-action="effects">FX</button>
+                        </div>
+                    </div>
+                    <div class="track__content">
+                        <div class="waveform">
+                            <canvas class="waveform-canvas" width="800" height="60"></canvas>
+                        </div>
+                        <input type="range" class="track-volume" min="0" max="100" value="80">
+                    </div>
+                </div>
+
+                <div class="track" data-track="bass">
+                    <div class="track__header">
+                        <div class="track__info">
+                            <h4 class="track__name">Бас</h4>
+                            <span class="track__type">Synth Bass</span>
+                        </div>
+                        <div class="track__controls">
+                            <button class="track-btn track-btn--mute" data-action="mute">M</button>
+                            <button class="track-btn track-btn--solo" data-action="solo">S</button>
+                            <button class="track-btn track-btn--effects" data-action="effects">FX</button>
+                        </div>
+                    </div>
+                    <div class="track__content">
+                        <div class="waveform">
+                            <canvas class="waveform-canvas" width="800" height="60"></canvas>
+                        </div>
+                        <input type="range" class="track-volume" min="0" max="100" value="75">
+                    </div>
+                </div>
+
+                <div class="track" data-track="lead">
+                    <div class="track__header">
+                        <div class="track__info">
+                            <h4 class="track__name">Ліди</h4>
+                            <span class="track__type">Synth Lead</span>
+                        </div>
+                        <div class="track__controls">
+                            <button class="track-btn track-btn--mute" data-action="mute">M</button>
+                            <button class="track-btn track-btn--solo" data-action="solo">S</button>
+                            <button class="track-btn track-btn--effects" data-action="effects">FX</button>
+                        </div>
+                    </div>
+                    <div class="track__content">
+                        <div class="waveform">
+                            <canvas class="waveform-canvas" width="800" height="60"></canvas>
+                        </div>
+                        <input type="range" class="track-volume" min="0" max="100" value="70">
+                    </div>
+                </div>
+
+                <div class="track" data-track="pads">
+                    <div class="track__header">
+                        <div class="track__info">
+                            <h4 class="track__name">Подушки</h4>
+                            <span class="track__type">Warm Pad</span>
+                        </div>
+                        <div class="track__controls">
+                            <button class="track-btn track-btn--mute" data-action="mute">M</button>
+                            <button class="track-btn track-btn--solo" data-action="solo">S</button>
+                            <button class="track-btn track-btn--effects" data-action="effects">FX</button>
+                        </div>
+                    </div>
+                    <div class="track__content">
+                        <div class="waveform">
+                            <canvas class="waveform-canvas" width="800" height="60"></canvas>
+                        </div>
+                        <input type="range" class="track-volume" min="0" max="100" value="60">
+                    </div>
+                </div>
+
+                <div class="track" data-track="fx">
+                    <div class="track__header">
+                        <div class="track__info">
+                            <h4 class="track__name">Ефекти</h4>
+                            <span class="track__type">Ambient FX</span>
+                        </div>
+                        <div class="track__controls">
+                            <button class="track-btn track-btn--mute" data-action="mute">M</button>
+                            <button class="track-btn track-btn--solo" data-action="solo">S</button>
+                            <button class="track-btn track-btn--effects" data-action="effects">FX</button>
+                        </div>
+                    </div>
+                    <div class="track__content">
+                        <div class="waveform">
+                            <canvas class="waveform-canvas" width="800" height="60"></canvas>
+                        </div>
+                        <input type="range" class="track-volume" min="0" max="100" value="50">
+                    </div>
+                </div>
+
+                <div class="track" data-track="vocals">
+                    <div class="track__header">
+                        <div class="track__info">
+                            <h4 class="track__name">Вокал</h4>
+                            <span class="track__type">AI Vocals</span>
+                        </div>
+                        <div class="track__controls">
+                            <button class="track-btn track-btn--mute" data-action="mute">M</button>
+                            <button class="track-btn track-btn--solo" data-action="solo">S</button>
+                            <button class="track-btn track-btn--effects" data-action="effects">FX</button>
+                        </div>
+                    </div>
+                    <div class="track__content">
+                        <div class="waveform">
+                            <canvas class="waveform-canvas" width="800" height="60"></canvas>
+                        </div>
+                        <input type="range" class="track-volume" min="0" max="100" value="65">
+                    </div>
+                </div>
+            </div>
+
+            <!-- Arrangement View -->
+            <div class="arrangement">
+                <div class="arrangement__header">
+                    <h3>Структура композиції</h3>
+                </div>
+                <div class="arrangement__timeline">
+                    <div class="section-marker" data-section="intro" style="left: 0%; width: 20%;">
+                        <span>Вступ</span>
+                    </div>
+                    <div class="section-marker" data-section="verse" style="left: 20%; width: 30%;">
+                        <span>Куплет</span>
+                    </div>
+                    <div class="section-marker" data-section="chorus" style="left: 50%; width: 25%;">
+                        <span>Приспів</span>
+                    </div>
+                    <div class="section-marker" data-section="outro" style="left: 75%; width: 25%;">
+                        <span>Кінцівка</span>
+                    </div>
+                </div>
+            </div>
+        </main>
+
+        <!-- Right Sidebar - Professional Controls -->
+        <aside class="sidebar sidebar--right">
+            <div class="sidebar__header">
+                <h3>Професійні Налаштування</h3>
+            </div>
+
+            <div class="sidebar__content">
+                <!-- Track Details -->
+                <div class="panel">
+                    <h4 class="panel__title">Деталі треку</h4>
+                    <div class="form-group">
+                        <label class="form-label">Активний трек</label>
+                        <span class="track-name-display">Барабани - Acoustic Kit</span>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Інструмент</label>
+                        <select class="form-control">
+                            <option>Acoustic Kit</option>
+                            <option>Electronic</option>
+                            <option>Trap</option>
+                            <option>DnB</option>
+                            <option>Vintage</option>
+                        </select>
+                    </div>
+                    <button class="btn btn--secondary btn--full-width">🎵 Перегенерувати трек</button>
+                </div>
+
+                <!-- Mix Panel -->
+                <div class="panel">
+                    <h4 class="panel__title">Зведення</h4>
+                    <div class="eq-section">
+                        <label class="form-label">Master EQ</label>
+                        <div class="eq-controls">
+                            <div class="eq-band">
+                                <label>Низкі</label>
+                                <input type="range" class="eq-slider" min="-12" max="12" value="0">
+                                <span>0dB</span>
+                            </div>
+                            <div class="eq-band">
+                                <label>Середні</label>
+                                <input type="range" class="eq-slider" min="-12" max="12" value="0">
+                                <span>0dB</span>
+                            </div>
+                            <div class="eq-band">
+                                <label>Високі</label>
+                                <input type="range" class="eq-slider" min="-12" max="12" value="0">
+                                <span>0dB</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="effects-section">
+                        <div class="form-group">
+                            <label class="form-label">Реверб</label>
+                            <input type="range" class="form-control" min="0" max="100" value="25">
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Затримка</label>
+                            <input type="range" class="form-control" min="0" max="100" value="15">
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Компресія</label>
+                            <input type="range" class="form-control" min="0" max="100" value="40">
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Export Panel -->
+                <div class="panel">
+                    <h4 class="panel__title">Експорт</h4>
+                    <div class="form-group">
+                        <label class="form-label">Формат</label>
+                        <select class="form-control">
+                            <option>WAV (48kHz/24-bit)</option>
+                            <option>MP3 (320kbps)</option>
+                            <option>FLAC (Lossless)</option>
+                            <option>MIDI файли</option>
+                        </select>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label class="form-label">Варіанти експорту</label>
+                        <div class="checkbox-group">
+                            <label class="checkbox-label">
+                                <input type="checkbox" checked>
+                                <span>Фінальний мікс</span>
+                            </label>
+                            <label class="checkbox-label">
+                                <input type="checkbox" checked>
+                                <span>Окремі стеми</span>
+                            </label>
+                            <label class="checkbox-label">
+                                <input type="checkbox">
+                                <span>MIDI файли</span>
+                            </label>
+                            <label class="checkbox-label">
+                                <input type="checkbox">
+                                <span>Проект для DAW</span>
+                            </label>
+                        </div>
+                    </div>
+
+                    <button id="exportBtn" class="btn btn--primary btn--full-width">
+                        📥 Експортувати проект
+                    </button>
+                    
+                    <div id="exportProgress" class="export-progress hidden">
+                        <div class="progress-bar">
+                            <div class="progress-fill"></div>
+                        </div>
+                        <span class="progress-text">Експорт: 45%</span>
+                    </div>
+                </div>
+
+                <!-- Collaboration Panel -->
+                <div class="panel">
+                    <h4 class="panel__title">Співпраця</h4>
+                    <div class="collaborators">
+                        <div class="collaborator">
+                            <div class="avatar avatar--small">UA</div>
+                            <span>Ви (власник)</span>
+                        </div>
+                        <div class="collaborator">
+                            <div class="avatar avatar--small" style="background: var(--color-bg-3);">AB</div>
+                            <span>Alex Bass</span>
+                            <span class="status status--success">Онлайн</span>
+                        </div>
+                        <div class="collaborator">
+                            <div class="avatar avatar--small" style="background: var(--color-bg-4);">DJ</div>
+                            <span>DJ Mike</span>
+                            <span class="status status--warning">Редагує</span>
+                        </div>
+                    </div>
+                    <button class="btn btn--outline btn--full-width">👥 Запросити учасників</button>
+                </div>
+            </div>
+        </aside>
+    </div>
+
+    <!-- AI Processing Modal -->
+    <div id="aiModal" class="modal hidden">
+        <div class="modal__content">
+            <div class="ai-processing">
+                <div class="ai-icon">🧠</div>
+                <h3>NeuroSynth AI працює...</h3>
+                <p>Генерую вашу композицію з використанням передових алгоритмів</p>
+                <div class="ai-progress">
+                    <div class="ai-progress-bar">
+                        <div class="ai-progress-fill"></div>
+                    </div>
+                    <div class="ai-steps">
+                        <div class="ai-step ai-step--active">Аналіз промпту</div>
+                        <div class="ai-step">Генерація мелодії</div>
+                        <div class="ai-step">Створення ритму</div>
+                        <div class="ai-step">Зведення треків</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
